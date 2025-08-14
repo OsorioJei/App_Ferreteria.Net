@@ -1,0 +1,147 @@
+﻿@model WebFerreteria.Models.Inventario
+
+@{
+    ViewData["Title"] = "Details";
+}
+<body>
+    <div class="col s12 l4">
+        <div class="row Titulo">
+            <h2>Almacen J&D</h2>
+        </div>
+    </div>
+    <nav>
+        <div class="nav-wrapper">
+            <a href="#!" class="brand-logo"><img src="~/imagenes/logo.png" alt=""></a>
+            <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="right hide-on-med-and-down">
+                <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Inicio</a></li>
+                <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Registro de clientes</a></li>
+                <!-- Dropdown Trigger -->
+                <li><a class='dropdown-trigger ' href='#' data-target='dropdown1'>Procesar solicitudes ⮯</a></li>
+                <!-- Dropdown Structure -->
+                <ul id='dropdown1' class='dropdown-content'>
+                    <li><a asp-area="" asp-controller="Entregas" asp-action="Index"><i class="material-icons">motorcycle</i>Entregas a Domicilio</a></li>
+                    <!-- <li><a href="#!">Pedidos</a></li> -->
+                    <li class="divider" tabindex="-1"></li>
+                    <!-- <li><a href="#!">three</a></li> -->
+                    <li><a asp-area="" asp-controller="Facturas" asp-action="Index"><i class="material-icons">assignment_returned</i>Facturacion</a></li>
+                    <li><a asp-area="" asp-controller="Pedidos" asp-action="Index"><i class="material-icons">book</i>Pedidos clinetes</a></li>
+                </ul>
+                <!-- <li><a href="">facturación</a></li> -->
+@*                 <li><a href="">Administrar información</a></li>
+ *@                <li><a asp-area="" asp-controller="Inventarios" asp-action="Index">inventario (Stack)</a></li>
+                <li><a asp-area="" asp-controller="Usuarios" asp-action="Index">Registros</a></li>
+                <li><a asp-area="" asp-controller="Home" asp-action="" class="waves-effect waves-light btn">Salir</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-demo">
+        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Inicio</a></li>
+        <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Registro de clientes</a></li>
+        <li><a class='dropdown-trigger ' href='#' data-target='dropdown2'>Procesar solicitudes ⮯</a></li>
+        <!-- Dropdown Structure -->
+        <ul id='dropdown2' class='dropdown-content'>
+            <li><a asp-area="" asp-controller="Entregas" asp-action="Index"><i class="material-icons">motorcycle</i>Entregas a Domicilio</a></li>
+            <!-- <li><a href="#!">Pedidos</a></li> -->
+            <li class="divider" tabindex="-1"></li>
+            <!-- <li><a href="#!">three</a></li> -->
+            <li><a asp-area="" asp-controller="Facturas" asp-action="Index"><i class="material-icons">assignment_returned</i>Facturacion</a></li>
+            <li><a asp-area="" asp-controller="Pedidos" asp-action="Index"><i class="material-icons">book</i>Pedidos clinetes</a></li>
+        </ul>
+        <li><a href="collapsible.html">Administrar información</a></li>
+        <li><a asp-area="" asp-controller="Inventarios" asp-action="Index">inventario (Stack)</a></li>
+        <li><a asp-area="" asp-controller="Usuarios" asp-action="Index">Registros</a></li>
+        <li><a asp-area="" asp-controller="Home" asp-action="" class="waves-effect waves-light btn">Salir</a></li>
+    </ul>
+    <section class="col s12 l9">
+       @*  <h1>Details</h1> *@
+
+        <div>
+            <h4 class="center">datos del Inventario</h4>
+            <hr />
+            <table style="text-align: center">
+                <thead >
+                    <tr >
+                        <th class="col-sm-2">
+                            Imagen
+                        </th>
+            <th class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Descripcion)
+            </th>
+            <th class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Cantidad)
+            </th>
+            <th class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Precio)
+            </th>
+            <th class="col-sm-2">
+                @Html.DisplayNameFor(model => model.FechaIngreso)
+            </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                       
+                        <td class="col-sm-10">
+                            @if (Model.Imagen != null)
+                            {
+                                var base64 = Convert.ToBase64String(Model.Imagen);
+                                var imgSrc = $"data:image/png;base64,{base64}";
+                                <img src="@imgSrc" width="150" height="200" style="margin-left:100px" />
+                            }
+                            else
+                            {
+                                <p>No hay imagen guardada.</p>
+                            }
+                        </td>
+            <td class="col-sm-10">
+                @Html.DisplayFor(model => model.Nombre)
+            </td>
+
+            <td class="col-sm-10">
+                @Html.DisplayFor(model => model.Descripcion)
+            </td>
+
+            <td class="col-sm-10">
+                @Html.DisplayFor(model => model.Cantidad)
+            </td>
+
+            <td class="col-sm-10">
+                @Html.DisplayFor(model => model.Precio)
+            </td>
+
+            <td class="col-sm-10">
+                @Html.DisplayFor(model => model.FechaIngreso)
+            </td>
+                    </tr>
+                </tbody>
+            </table>
+               
+        </div>
+        <br />
+        <center>
+            <a asp-action="Edit" asp-route-id="@Model?.ProductoId" class="waves-effect waves-light btn">Editar Producto</a> |
+            <a asp-action="Index" class="waves-effect waves-light btn">Volver a la lista</a>
+        </center>
+
+    </section>
+    <br />
+    <br />
+
+    <footer class="row">
+        <div class="col s12 l12">
+            <p>
+                Estamos ubicados en Manizales, Caldas, Colombia.<br />
+                Universidad de Caldas. Tel: 8805903 - 3136462105.<br />
+                <strong>Almacen J&D - 2025</strong> <br>
+                Construye facil
+
+            </p>
+        </div>
+    </footer>
+</body>
+

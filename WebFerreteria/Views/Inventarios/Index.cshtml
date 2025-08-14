@@ -1,0 +1,260 @@
+﻿@model IEnumerable<WebFerreteria.Models.Inventario>
+
+@{
+    ViewData["Title"] = "Index";
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    var alertMessage = TempData["AlertMessage"] as String;
+    var alertText = TempData["AlertText"] as String;
+    var alertType = TempData["AlertType"] as string;
+}
+<body>
+    <div class="col s12 l4">
+        <div class="row Titulo">
+            <h2>Almacen J&D</h2>
+        </div>
+    </div>
+    <nav>
+        <div class="nav-wrapper">
+            <a href="#!" class="brand-logo"><img src="~/imagenes/logo.png" alt=""></a>
+            <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="right hide-on-med-and-down">
+                <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Inicio</a></li>
+                <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Registro de clientes</a></li>
+                <!-- Dropdown Trigger -->
+                <li><a class='dropdown-trigger ' href='#' data-target='dropdown1'>Procesar solicitudes ⮯</a></li>
+                <!-- Dropdown Structure -->
+                <ul id='dropdown1' class='dropdown-content'>
+                    <li><a asp-area="" asp-controller="Entregas" asp-action="Index"><i class="material-icons">motorcycle</i>Entregas a Domicilio</a></li>
+                    <!-- <li><a href="#!">Pedidos</a></li> -->
+                    <li class="divider" tabindex="-1"></li>
+                    <!-- <li><a href="#!">three</a></li> -->
+                    <li><a asp-area="" asp-controller="Facturas" asp-action="Index"><i class="material-icons">assignment_returned</i>Facturacion</a></li>
+                    <li><a asp-area="" asp-controller="Pedidos" asp-action="Index"><i class="material-icons">book</i>Pedidos clinetes</a></li>
+                </ul>
+                <!-- <li><a href="">facturación</a></li> -->
+@*                 <li><a href="">Administrar información</a></li>
+ *@                <li><a asp-area="" asp-controller="Inventarios" asp-action="Index">inventario (Stack)</a></li>
+                <li><a asp-area="" asp-controller="Usuarios" asp-action="Index">Registros</a></li>
+                <li><a asp-area="" asp-controller="Home" asp-action="" class="waves-effect waves-light btn">Salir</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-demo">
+        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Inicio</a></li>
+        <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Registro de clientes</a></li>
+        <li><a class='dropdown-trigger ' href='#' data-target='dropdown2'>Procesar solicitudes ⮯</a></li>
+        <!-- Dropdown Structure -->
+        <ul id='dropdown2' class='dropdown-content'>
+            <li><a asp-area="" asp-controller="Entregas" asp-action="Index"><i class="material-icons">motorcycle</i>Entregas a Domicilio</a></li>
+            <!-- <li><a href="#!">Pedidos</a></li> -->
+            <li class="divider" tabindex="-1"></li>
+            <!-- <li><a href="#!">three</a></li> -->
+            <li><a asp-area="" asp-controller="Facturas" asp-action="Index"><i class="material-icons">assignment_returned</i>Facturacion</a></li>
+            <li><a asp-area="" asp-controller="Pedidos" asp-action="Index"><i class="material-icons">book</i>Pedidos clinetes</a></li>
+        </ul>
+        <li><a href="collapsible.html">Administrar información</a></li>
+        <li><a asp-area="" asp-controller="Inventarios" asp-action="Index">inventario (Stack)</a></li>
+        <li><a asp-area="" asp-controller="Usuarios" asp-action="Index">Registros</a></li>
+        <li><a asp-area="" asp-controller="Home" asp-action="" class="waves-effect waves-light btn">Salir</a></li>
+    </ul>
+    <section class="col s12 l9">
+        <h3 class="center">Tabla de Inventario (stack)</h3>
+
+        <p>
+            <a class="waves-effect waves-light btn" asp-action="Create"><i class="material-icons left">trending_up</i> Ingreasr nuevo producto</a>
+        </p>
+        <input type="text" id="buscar" placeholder="Buscar producto..." class="form-control mb-3" />
+
+        @*<table class="table">
+              <thead>
+                <tr>
+                    <th>
+                        Nombre del Producto
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </th>
+                    <th>
+                        Cantidad Ingresada
+                    </th>
+                    <th>
+                        Precio por unidad
+                    </th>
+                    <th>
+                        Fecha de Ingreso
+                    </th>
+                    <th>
+                        Funciones 
+                    </th>
+                </tr>
+            </thead> 
+            <tbody>*@
+
+        <div class="row" id="tablaInventario">
+            <div class="col s12 m7">
+                <div class="card-container" >
+                @foreach (var item in Model)
+                {
+                        <div class="card card-item">
+                                <div class="card-image">
+@*                                 <img src="data:image/jpeg;base64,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">
+ *@                           
+                                 @if (item.Imagen != null)
+        {
+            var base64 = Convert.ToBase64String(item.Imagen);
+            var imgSrc = String.Format("data:image/png;base64,{0}", base64);
+            <img src="@imgSrc" width="150" height="200" />
+        }
+        else
+        {
+            <p>No hay imagen</p>
+        }
+</div>
+                            <span class="card-title" style="color: black">Especificacion Producto</span>
+
+                            <div class="card-content card-item">
+                                    <div>
+                                     <label>Nombre Producto: </label>
+                                    @Html.DisplayFor(modelItem => item.Nombre)
+                                     </div>
+                                      <div>
+                                      <label>Descripcion:</label>
+                                    @Html.DisplayFor(modelItem => item.Descripcion)
+                                     </div>
+                                <div>
+                                    <label>Cantidad Disponible:</label>
+                                    @Html.DisplayFor(modelItem => item.Cantidad)
+                                </div>
+                                <div>
+                                    <label>Precio Unidad:</label>
+                                    @Html.DisplayFor(modelItem => item.Precio)
+                                </div>
+                                <div>
+                                    <label>Fecha de ingreso:</label>
+                                    @Html.DisplayFor(modelItem => item.FechaIngreso)
+
+                                </div>
+
+                                </div>
+                                <center>
+                               @*  @if (User.IsInRole("admin") )
+                                { *@
+                                    <div class="card-action">
+                                        <a class="waves-effect waves-light btn" asp-action="Edit" asp-route-id="@item.ProductoId"><i class="material-icons">edit</i> </a> |
+                                        <a class="waves-effect waves-light btn" asp-action="Details" asp-route-id="@item.ProductoId"><i class="material-icons">details</i></a> |
+                                        <a class="waves-effect waves-light btn" asp-action="Delete" asp-route-id="@item.ProductoId"><i class="material-icons">delete</i></a>
+                                    </div>
+                                @* } *@
+                                </center>
+                            </div>
+                }
+                </div>
+            </div>
+        </div>
+        <br /> <br />
+        <div id="paginador" class="mb-3"></div>
+
+
+        <script>
+            const itemsPorPagina = 12;
+            let paginaActual = 1;
+
+            function filtrarYPaginar() {
+                const buscarTexto = document.getElementById("buscar").value.toLowerCase();
+                const tarjetas = document.querySelectorAll(".card-item");
+                let visibles = [];
+
+                tarjetas.forEach(card => {
+                    const contenido = card.innerText.toLowerCase();
+                    const coincide = contenido.includes(buscarTexto);
+                    card.style.display = coincide ? "" : "none";
+                    if (coincide) visibles.push(card);
+                });
+
+                const totalPaginas = Math.ceil(visibles.length / itemsPorPagina);
+
+                visibles.forEach((card, index) => {
+                    card.style.display = (index >= (paginaActual - 1) * itemsPorPagina && index < paginaActual * itemsPorPagina) ? "" : "none";
+                });
+
+                // Construir paginador
+                const paginador = document.getElementById("paginador");
+                paginador.innerHTML = "";
+                for (let i = 1; i <= totalPaginas; i++) {
+                    const btn = document.createElement("button");
+                    btn.innerText = i;
+                    btn.className = "btn btn-sm btn-primary mx-1" + (i === paginaActual ? " active" : "");
+                    btn.onclick = () => {
+                        paginaActual = i;
+                        filtrarYPaginar();
+                    };
+                    paginador.appendChild(btn);
+                }
+            }
+
+            document.getElementById("buscar").addEventListener("input", () => {
+                paginaActual = 1;
+                filtrarYPaginar();
+            });
+
+            window.onload = filtrarYPaginar;
+        </script>
+        @*   <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Nombre)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Descripcion)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Cantidad)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Precio)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FechaIngreso)
+                        </td>
+                        <td>
+                            <a class="waves-effect waves-light btn" asp-action="Edit" asp-route-id="@item.ProductoId"><i class="material-icons">edit</i> </a> |
+                            <a class="waves-effect waves-light btn" asp-action="Details" asp-route-id="@item.ProductoId"><i class="material-icons">details</i></a> |
+                            <a class="waves-effect waves-light btn" asp-action="Delete" asp-route-id="@item.ProductoId"><i class="material-icons">delete</i></a>
+                        </td>
+                    </tr> 
+                }
+            </tbody>
+         </table> *@
+
+    </section>
+    <br /> <br /><br /><br /><br />
+    <footer class="row">
+        <div class="col s12 l12">
+            <p>
+                Estamos ubicados en Manizales, Caldas, Colombia.<br />
+                Universidad de Caldas. Tel: 8805903 - 3136462105.<br />
+                <strong>Almacen J&D - 2025</strong> <br>
+                Construye facil
+
+            </p>
+        </div>
+    </footer>
+</body>
+
+@if (alertType != null && alertType.Any())
+{
+    <script type="text/javascript">
+
+        Swal.fire({
+            icon: "@alertType",
+            title: "@alertMessage",
+            showConfirmButton: true,
+            text: "@alertText",
+            timer: 1900
+        });
+
+    </script>
+}
+
+
+    

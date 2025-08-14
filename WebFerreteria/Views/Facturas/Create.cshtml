@@ -1,0 +1,244 @@
+﻿@model WebFerreteria.Models.Factura
+
+@{
+    ViewData["Title"] = "Create";
+}
+<body>
+    <div class="col s12 l4">
+        <div class="row Titulo">
+            <h2>Almacen J&D</h2>
+        </div>
+    </div>
+    <nav>
+        <div class="nav-wrapper">
+            <a href="#!" class="brand-logo"><img src="~/imagenes/logo.png" alt=""></a>
+            <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="right hide-on-med-and-down">
+                <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Inicio</a></li>
+                <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Registro de clientes</a></li>
+                <!-- Dropdown Trigger -->
+                <li><a class='dropdown-trigger ' href='#' data-target='dropdown1'>Procesar solicitudes ⮯</a></li>
+                <!-- Dropdown Structure -->
+                <ul id='dropdown1' class='dropdown-content'>
+                    <li><a asp-area="" asp-controller="Entregas" asp-action="Index"><i class="material-icons">motorcycle</i>Entregas a Domicilio</a></li>
+                    <!-- <li><a href="#!">Pedidos</a></li> -->
+                    <li class="divider" tabindex="-1"></li>
+                    <!-- <li><a href="#!">three</a></li> -->
+                    <li><a asp-area="" asp-controller="Facturas" asp-action="Index"><i class="material-icons">assignment_returned</i>Facturacion</a></li>
+                    <li><a asp-area="" asp-controller="Pedidos" asp-action="Index"><i class="material-icons">book</i>Pedidos clinetes</a></li>
+                </ul>
+                <!-- <li><a href="">facturación</a></li> -->
+@*                 <li><a href="">Administrar información</a></li>
+ *@                <li><a asp-area="" asp-controller="Inventarios" asp-action="Index">inventario (Stack)</a></li>
+                <li><a asp-area="" asp-controller="Usuarios" asp-action="Index">Registros</a></li>
+                <li><a asp-area="" asp-controller="Home" asp-action="" class="waves-effect waves-light btn">Salir</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <ul class="sidenav" id="mobile-demo">
+        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Inicio</a></li>
+        <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Registro de clientes</a></li>
+        <li><a class='dropdown-trigger ' href='#' data-target='dropdown2'>Procesar solicitudes ⮯</a></li>
+        <!-- Dropdown Structure -->
+        <ul id='dropdown2' class='dropdown-content'>
+            <li><a asp-area="" asp-controller="Entregas" asp-action="Index"><i class="material-icons">motorcycle</i>Entregas a Domicilio</a></li>
+            <!-- <li><a href="#!">Pedidos</a></li> -->
+            <li class="divider" tabindex="-1"></li>
+            <!-- <li><a href="#!">three</a></li> -->
+            <li><a asp-area="" asp-controller="Facturas" asp-action="Index"><i class="material-icons">assignment_returned</i>Facturacion</a></li>
+            <li><a asp-area="" asp-controller="Pedidos" asp-action="Index"><i class="material-icons">book</i>Pedidos clinetes</a></li>
+        </ul>
+        <li><a href="collapsible.html">Administrar información</a></li>
+        <li><a asp-area="" asp-controller="Inventarios" asp-action="Index">inventario (Stack)</a></li>
+        <li><a asp-area="" asp-controller="Usuarios" asp-action="Index">Registros</a></li>
+        <li><a asp-area="" asp-controller="Home" asp-action="" class="waves-effect waves-light btn">Salir</a></li>
+    </ul>
+    <section class="col s12 l9">
+
+        <h4 class="center">Registro facturacion</h4>
+        <hr />
+        <div class="row">
+            <div class="col-md-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="input-field col s3">
+                        <label asp-for="MontoTotal" class="control-label">total a pagar</label>
+                        <input asp-for="MontoTotal" type="number" class="form-control" required />
+                        <span asp-validation-for="MontoTotal" class="text-danger"></span>
+                      
+                    </div>
+                    <div class="input-field col s3">
+                        <label asp-for="MetodoPago" class="control-label">Metodo de pago</label>
+                        <input asp-for="MetodoPago" class="form-control"  required/>
+                        <span asp-validation-for="MetodoPago" class="text-danger"></span>
+                    </div>
+                     <div class="input-field col s3">
+                         <select asp-for="PedidoId" id="PedidoId" class="form-control" asp-items="ViewBag.PedidoId"></select> 
+                       
+                    </div> 
+                   @*  <div class="input-field col s3">
+                        <label for="PedidoId">Pedidos</label>
+                        <select id="PedidoId" name="PedidoId" class="form-control">
+                            <option value="" disabled selected>Seleccione un pedido</option>
+                        </select>
+                    </div> *@
+
+                    <div class="input-field col s3">
+                        <label for="ProductoNombre">Producto</label>
+                        <input type="text" id="ProductoNombre" class="form-control" readonly />
+                    </div>
+
+                    <div class="input-field col s3">
+                        <label for="Cantidad">Cantidad</label>
+                        <input type="number" id="Cantidad" class="form-control" readonly />
+                    </div>
+
+                    <div class="input-field col s3">
+                        <label for="ValorUnitario">Valor Unitario</label>
+                        <input type="text" id="ValorUnitario" class="form-control" readonly />
+                    </div>
+
+                    <div class="input-field col s3">
+                        <label for="Subtotal">Subtotal</label>
+                        <input type="text" id="Subtotal" class="form-control" readonly />
+                    </div>
+
+                    <div class="input-field col s3">
+                         <select asp-for="ClienteId" id="ClienteId" class="form-control" asp-items="ViewBag.ClienteId">
+                            <option value="" disabled selected>Elija el cliente</option>
+                        </select> 
+                    </div>
+                   @*  <div class="input-field col s6">
+                        <label asp-for="EntregaId" class="control-label">Domicilio</label>
+                        <select asp-for="EntregaId" class="form-control" asp-items="ViewBag.EntregaId"></select>
+                    </div> *@
+
+                    <div class="input-field col s6">
+                        <label for="Observacion">Observaviones de Entrega</label>
+                        <input type="text" id="Observacion" class="form-control" asp-items="ViewBag.EntregaId" readonly />
+                    </div>
+
+                    <center class="form-group">
+                        <button type="submit" value="Create" class="waves-effect waves-light btn">Registar Factura</button>
+                        <a class="waves-effect waves-light btn" asp-action="Index">Voler a la lista</a>
+
+                    </center>
+                </form>
+            </div>
+        </div>
+
+        <div>
+        </div>
+
+
+    </section>
+    <br />
+    <br />
+
+    <footer class="row">
+        <div class="col s12 l12">
+            <p>
+                Estamos ubicados en Manizales, Caldas, Colombia.<br />
+                Universidad de Caldas. Tel: 8805903 - 3136462105.<br />
+                <strong>Almacen J&D - 2025</strong> <br>
+                Construye facil
+
+            </p>
+        </div>
+    </footer>
+</body>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+            // Cuando se selecciona un cliente, cargar los pedidos de ese cliente
+        document.getElementById('ClienteId').addEventListener('change', function () {
+            var clienteId = this.value;
+        var pedidoSelect = document.getElementById('PedidoId');
+
+        pedidoSelect.innerHTML = '<option value="" disabled selected>Cargando...</option>';
+        pedidoSelect.disabled = true;
+
+        fetch('/Facturas/GetPedidosPorCliente?clienteId=' + clienteId)
+                        .then(response => response.json())
+                .then(data => {
+            pedidoSelect.innerHTML = '<option value="" disabled selected>Elija la fecha del pedido</option>';
+
+                    if (data && data.length > 0) {
+            data.forEach(pedido => {
+                const option = document.createElement('option');
+                option.value = pedido.pedidoId;
+                option.text = new Date(pedido.fechaPedido).toLocaleDateString() + ' - ' + pedido.estado;
+
+                option.setAttribute('data-producto', pedido.productoNombre);
+                option.setAttribute('data-cantidad', pedido.cantidad);
+                option.setAttribute('data-valor', pedido.valorUnitario);
+                option.setAttribute('data-entrega', pedido.observacion);
+
+                pedidoSelect.appendChild(option);
+            });
+                    } else {
+            pedidoSelect.innerHTML = '<option value="" disabled selected>No hay pedidos</option>';
+                    }
+
+        pedidoSelect.disabled = false;
+        M.FormSelect.init(pedidoSelect); // Si usas Materialize
+                })
+                .catch(error => {
+            console.error('Error cargando pedidos:', error);
+        pedidoSelect.innerHTML = '<option value="" disabled selected>Error al cargar</option>';
+        pedidoSelect.disabled = false;
+                });
+        });
+
+
+        // Cuando selecciona un pedido, llenar los campos
+        document.getElementById('PedidoId').addEventListener('change', function () {
+            var selectedOption = this.options[this.selectedIndex];
+
+        var producto = selectedOption.getAttribute('data-producto') || '';
+        var cantidad = parseFloat(selectedOption.getAttribute('data-cantidad')) || 0;
+        var valor = parseFloat(selectedOption.getAttribute('data-valor')) || 0;
+        var subtotal = cantidad * valor;
+        var observacion = selectedOption.getAttribute('data-entrega') || '';
+
+
+        document.getElementById('ProductoNombre').value = producto;
+        document.getElementById('Cantidad').value = cantidad;
+        document.getElementById('ValorUnitario').value = valor.toFixed(2);
+        document.getElementById('Subtotal').value = subtotal.toFixed(2);
+        document.getElementById('Observacion').value = observacion;
+        });
+
+    </script>
+
+    
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function (e) {
+            // Obtener valores numéricos de los campos
+            const montoTotal = parseFloat(document.getElementById('MontoTotal').value) || 0;
+        const subtotal = parseFloat(document.getElementById('Subtotal').value) || 0;
+
+        // Comparar los valores
+        if (montoTotal !== subtotal) {
+            e.preventDefault(); // Detiene el envío del formulario
+
+        // Mostrar alerta o mensaje
+        // alert('El valor total no coincide con el subtotal. No se puede guardar.');
+
+        // También puedes usar un mensaje más moderno con Materialize:
+        M.toast({html: 'El valor total no coincide con el subtotal', classes: 'red darken-1' });
+
+        return false;
+            }
+        });
+    </script>
+
+    
+
+}
+
+

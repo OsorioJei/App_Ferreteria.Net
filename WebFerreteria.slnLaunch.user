@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "WebFerreteria\\WebFerreteria.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "FerreteriaApi\\FerreteriaApi.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

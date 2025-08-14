@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\ING _INFORT_UDECAL\\5_SEMTR\\PROGRAM_WEB_II\\App_Web_Almacen\\WebFerreteria\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{44BB802F-D5BB-4A47-82A0-2D28779A69C5}|WebFerreteria\\WebFerreteria.csproj|d:\\ing _infort_udecal\\5_semtr\\program_web_ii\\app_web_almacen\\webferreteria\\webferreteria\\views\\facturas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{44BB802F-D5BB-4A47-82A0-2D28779A69C5}|WebFerreteria\\WebFerreteria.csproj|solutionrelative:webferreteria\\views\\facturas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\ING _INFORT_UDECAL\\5_SEMTR\\PROGRAM_WEB_II\\App_Web_Almacen\\WebFerreteria\\WebFerreteria\\Views\\Facturas\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebFerreteria\\Views\\Facturas\\Create.cshtml",
+              "ToolTip": "D:\\ING _INFORT_UDECAL\\5_SEMTR\\PROGRAM_WEB_II\\App_Web_Almacen\\WebFerreteria\\WebFerreteria\\Views\\Facturas\\Create.cshtml",
+              "RelativeToolTip": "WebFerreteria\\Views\\Facturas\\Create.cshtml",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAAAHkAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-26T03:51:14.863Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
